@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScreenSentry | Take Control</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071426">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: radial-gradient(circle at top, #12345c, #050d1c 70%);
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #0a1c34;
+  border: 1px solid #168cff;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #008cff40;
+}
+
+.logo { font-size: 45px; }
+
+h1 {
+  margin: 5px 0;
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: #35b7ff;
+  text-shadow: 0 0 15px #008cff;
+}
+
+.subtitle {
+  color: #a9c8e9;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+h3 { color: #dceeff; font-weight: normal; }
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0 18px;
+  border: 1px solid #258fff;
+  border-radius: 12px;
+  background: #07172b;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+}
+
+button {
+  padding: 13px 23px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #009dff, #1761ff);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset { background: #263d59; }
+
+.circle {
+  width: 210px;
+  height: 210px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 5px solid #159fff;
+  box-shadow: 0 0 20px #008cff, inset 0 0 20px #008cff40;
+}
+
+#timer {
+  font-size: 48px;
+  font-weight: bold;
+  color: #65caff;
+  text-shadow: 0 0 15px #008cff;
+}
+
+#message {
+  min-height: 45px;
+  margin-top: 20px;
+  color: #62e9ae;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.footer {
+  margin-top: 28px;
+  color: #6686a8;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="logo">🛡️</div>
+  <h1>ScreenSentry</h1>
+  <div class="subtitle">
+    YOUR TIME. YOUR FOCUS. YOUR CONTROL.
+  </div>
+
+  <h3>Set Your Screen Time</h3>
+
+  <input id="minutes" type="number"
+    min="1" max="1440" placeholder="Enter minutes">
+
+  <div>
+    <button onclick="startTimer()">START TIMER</button>
+    <button class="reset" onclick="resetTimer()">RESET</button>
+  </div>
+
+  <div class="circle">
+    <div id="timer">00:00</div>
+  </div>
+
+  <div id="message">Ready to focus?</div>
+
+  <div class="footer">
+    STAY FOCUSED • TAKE BREAKS • LIVE BETTER
+  </div>
+</div>
+
+<script>
+let remaining = 0;
+let interval = null;
+
+function displayTime() {
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(m).padStart(2, "0") + ":" +
+    String(s).padStart(2, "0");
+}
+
+function startTimer() {
+  clearInterval(interval);
+
+  const minutes = Number(
+    document.getElementById("minutes").value
+  );
+
+  if (!Number.isInteger(minutes) ||
+      minutes < 1 || minutes > 1440) {
+    document.getElementById("message").textContent =
+      "Please enter 1 to 1440 minutes.";
+    return;
+  }
+
+  remaining = minutes * 60;
+  displayTime();
+
+  document.getElementById("message").textContent =
+    "You're in focus mode. Keep going!";
+
+  interval = setInterval(function() {
+    remaining--;
+    displayTime();
+
+    if (remaining <= 0) {
+      clearInterval(interval);
+      interval = null;
+
+      document.getElementById("message").textContent =
+        "TIME'S UP! Take a Screen Break!";
+
+      alert("You've reached your screen limit. Give your eyes a break!");
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(interval);
+  interval = null;
+  remaining = 0;
+  displayTime();
+
+  document.getElementById("message").textContent =
+    "Ready to focus?";
+}
+</script>
+</body>
+</html>
